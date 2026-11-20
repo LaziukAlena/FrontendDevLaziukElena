@@ -208,12 +208,7 @@ document.addEventListener("DOMContentLoaded", () => {
     });
 
     (function tick() {
-      if (
-        !prefersReducedMotion &&
-        !paused &&
-        tabVisible &&
-        halfWidth > 0
-      ) {
+      if (!prefersReducedMotion && !paused && tabVisible && halfWidth > 0) {
         pos -= 0.45;
         if (Math.abs(pos) >= halfWidth) pos = 0;
         marqueeInner.style.transform = `translateX(${pos}px)`;
@@ -437,7 +432,7 @@ document.addEventListener("DOMContentLoaded", () => {
   // ==========================================================================
   const ANIM_SELS = [
     ".section-num",
-    ".service-strip",
+    ".service-card",
     ".p-strip",
     ".portfolio-poster",
     ".faq-item-modern",
@@ -593,19 +588,6 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const yr = document.getElementById("footer-year");
   if (yr) yr.textContent = new Date().getFullYear();
-
-  // ==========================================================================
-  // 14. SERVICE IDX — hover цвет
-  // ==========================================================================
-  document.querySelectorAll(".service-strip").forEach((strip) => {
-    const idx = strip.querySelector(".service-idx");
-    if (!idx) return;
-    strip.addEventListener(
-      "mouseenter",
-      () => (idx.style.color = "var(--color-accent)"),
-    );
-    strip.addEventListener("mouseleave", () => (idx.style.color = ""));
-  });
 });
 
 // ==========================================================================
@@ -678,7 +660,10 @@ document.addEventListener("DOMContentLoaded", () => {
 window.addEventListener("load", () => {
   // в режиме экономии трафика и на медленной сети ничего не форсируем
   const conn = navigator.connection;
-  if (conn && (conn.saveData || (conn.effectiveType && conn.effectiveType !== "4g"))) {
+  if (
+    conn &&
+    (conn.saveData || (conn.effectiveType && conn.effectiveType !== "4g"))
+  ) {
     return;
   }
 
@@ -757,7 +742,8 @@ window.addEventListener("load", () => {
   const validContact = (value) => {
     const v = value.trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true; // email
-    if (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 7) return true; // телефон
+    if (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 7)
+      return true; // телефон
     return /^(@|https?:\/\/t\.me\/)?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v); // Telegram
   };
 
@@ -800,8 +786,10 @@ window.addEventListener("load", () => {
   // ---- прогресс заполнения
   const TOTAL = 11;
   const answered = () => {
-    const filled = (name) => !!form.elements[name] && !!String(form.elements[name].value || "").trim();
-    const checked = (name) => !!form.querySelector(`input[name="${name}"]:checked`);
+    const filled = (name) =>
+      !!form.elements[name] && !!String(form.elements[name].value || "").trim();
+    const checked = (name) =>
+      !!form.querySelector(`input[name="${name}"]:checked`);
     return [
       checked("type"),
       filled("niche"),
@@ -819,11 +807,15 @@ window.addEventListener("load", () => {
   const updateProgress = () => {
     const n = answered();
     barEl.style.width = Math.round((n / TOTAL) * 100) + "%";
-    barText.textContent = t(`Заполнено ${n} из ${TOTAL}`, `Filled ${n} of ${TOTAL}`);
+    barText.textContent = t(
+      `Заполнено ${n} из ${TOTAL}`,
+      `Filled ${n} of ${TOTAL}`,
+    );
   };
 
   const setStatus = (html, isError) => {
-    statusEl.className = "brief__status" + (isError ? " brief__status--error" : "");
+    statusEl.className =
+      "brief__status" + (isError ? " brief__status--error" : "");
     statusEl.textContent = "";
     if (typeof html === "string") statusEl.textContent = html;
     else statusEl.append(...html);
@@ -874,7 +866,11 @@ window.addEventListener("load", () => {
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result || !result.ok) {
-        console.error("Бриф не отправлен. Ответ сервера:", response.status, result);
+        console.error(
+          "Бриф не отправлен. Ответ сервера:",
+          response.status,
+          result,
+        );
         throw new Error("send failed");
       }
       showSuccess();
@@ -890,7 +886,10 @@ window.addEventListener("load", () => {
     setPlaceholders();
     refreshErrors();
     updateProgress();
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
 
   setPlaceholders();
   updateProgress();
@@ -947,7 +946,8 @@ window.addEventListener("load", () => {
   const validContact = (value) => {
     const v = value.trim();
     if (/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v)) return true;
-    if (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 7) return true;
+    if (/^[+\d\s().-]+$/.test(v) && v.replace(/\D/g, "").length >= 7)
+      return true;
     return /^(@|https?:\/\/t\.me\/)?[A-Za-z][A-Za-z0-9_]{4,31}$/.test(v);
   };
 
@@ -969,7 +969,8 @@ window.addEventListener("load", () => {
 
     if (!name.value.trim()) fail("q-name", "required", name);
     if (!contact.value.trim()) fail("q-contact", "required", contact);
-    else if (!validContact(contact.value)) fail("q-contact", "contact", contact);
+    else if (!validContact(contact.value))
+      fail("q-contact", "contact", contact);
     if (!task.value.trim()) fail("q-task", "required", task);
     if (!consent.checked) fail("q-consent", "consent", consent);
 
@@ -978,7 +979,8 @@ window.addEventListener("load", () => {
   };
 
   const setStatus = (content, isError) => {
-    statusEl.className = "brief__status" + (isError ? " brief__status--error" : "");
+    statusEl.className =
+      "brief__status" + (isError ? " brief__status--error" : "");
     statusEl.textContent = "";
     if (typeof content === "string") statusEl.textContent = content;
     else statusEl.append(...content);
@@ -1016,7 +1018,11 @@ window.addEventListener("load", () => {
       });
       const result = await response.json().catch(() => null);
       if (!response.ok || !result || !result.ok) {
-        console.error("Заявка не отправлена. Ответ сервера:", response.status, result);
+        console.error(
+          "Заявка не отправлена. Ответ сервера:",
+          response.status,
+          result,
+        );
         throw new Error("send failed");
       }
       form.reset();
@@ -1044,7 +1050,10 @@ window.addEventListener("load", () => {
     form.querySelectorAll(".brief__error[data-key]").forEach((box) => {
       box.textContent = t(...MESSAGES[box.dataset.key]);
     });
-  }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }).observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["lang"],
+  });
 
   setPlaceholders();
 })();
@@ -1059,7 +1068,9 @@ window.addEventListener("load", () => {
     if (!more) return;
     more.open = true;
     // даём странице дорисоваться и прокручиваем к блоку
-    requestAnimationFrame(() => more.scrollIntoView({ behavior: "smooth", block: "start" }));
+    requestAnimationFrame(() =>
+      more.scrollIntoView({ behavior: "smooth", block: "start" }),
+    );
   };
   window.addEventListener("hashchange", openFromHash);
   openFromHash();
@@ -1099,12 +1110,16 @@ window.addEventListener("load", () => {
       first = false;
       return prefix + value;
     });
-    return cur === "RUB" ? out.replace(/BYN/g, "₽") : out.replace(/\s?BYN/g, "");
+    return cur === "RUB"
+      ? out.replace(/BYN/g, "₽")
+      : out.replace(/\s?BYN/g, "");
   };
 
   // элементы с ценами: карточки услуг и варианты бюджета в формах
   const targets = [
-    ...document.querySelectorAll('.price-tag, #q-budget option, input[name="budget"] + span'),
+    ...document.querySelectorAll(
+      '.price-tag, #q-budget option, input[name="budget"] + span',
+    ),
   ].filter((el) => el.dataset.ru && /BYN/.test(el.dataset.ru));
   targets.forEach((el) => {
     el.dataset.bynRu = el.dataset.ru;
@@ -1135,7 +1150,9 @@ window.addEventListener("load", () => {
       el.textContent = isEn() ? el.dataset.en : el.dataset.ru;
     });
     renderNote();
-    window.dispatchEvent(new CustomEvent("currencychange", { detail: { currency: cur } }));
+    window.dispatchEvent(
+      new CustomEvent("currencychange", { detail: { currency: cur } }),
+    );
   };
 
   window.SiteCurrency = {
@@ -1173,4 +1190,41 @@ window.addEventListener("load", () => {
       if (cur !== "BYN") apply(cur);
     })
     .catch(() => {});
+})();
+
+// ==========================================================================
+// КАРТОЧКИ УСЛУГ: кнопка «Обсудить» подставляет услугу в форму заявки
+// ==========================================================================
+(() => {
+  const task = document.getElementById("q-task");
+  const cards = [...document.querySelectorAll(".service-card")];
+  if (!task || !cards.length) return;
+
+  const isEn = () => document.documentElement.lang === "en";
+  // карточка → вариант «Какой сайт вам нужен?» в подробном брифе
+  const BRIEF_TYPE = [
+    "Сайт на конструкторе (Tilda, WordPress и др.)",
+    "Лендинг (одностраничный сайт)",
+    "Многостраничный / корпоративный сайт",
+    "Многостраничный / корпоративный сайт",
+    "Интернет-магазин",
+    "Интернет-магазин",
+    "Доработка или исправление готового сайта",
+  ];
+
+  cards.forEach((card, i) => {
+    card.querySelector(".service-card__cta")?.addEventListener("click", () => {
+      const title = card.querySelector(".service-title").textContent.trim();
+      task.value =
+        (isEn() ? "I would like to discuss: " : "Хочу обсудить: ") + title;
+      task.dispatchEvent(new Event("input", { bubbles: true }));
+      const radio = document.querySelector(
+        `input[name="type"][value="${BRIEF_TYPE[i]}"]`,
+      );
+      if (radio) {
+        radio.checked = true;
+        radio.dispatchEvent(new Event("change", { bubbles: true }));
+      }
+    });
+  });
 })();
