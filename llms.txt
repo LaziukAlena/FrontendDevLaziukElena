@@ -6,7 +6,7 @@ The portfolio page (https://lenacode.by/) is a single page with sections: servic
 
 ## Contacts
 
-- [Telegram](https://t.me/Le_nka1988): fastest way to reach me
+- [Telegram](https://t.me/lenacode_by): fastest way to reach me
 - [GitHub](https://github.com/LaziukAlena): source code of the projects
 - Phone: +375 29 578-44-49
 
